@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="full9">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.0049603 0.061329 -0.043986"
+        rpy="0 0 0" />
+      <mass
+        value="1.6341" />
+      <inertia
+        ixx="0.0033328"
+        ixy="8.9251E-05"
+        ixz="-3.5353E-06"
+        iyy="0.0022292"
+        iyz="4.0884E-05"
+        izz="0.0044488" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://full9/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://full9/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="Shoulder_Link">
+    <inertial>
+      <origin
+        xyz="-0.00489676090753427 1.12255245215964E-05 0.0707660325491686"
+        rpy="0 0 0" />
+      <mass
+        value="1.9348377878253" />
+      <inertia
+        ixx="0.00709496954657771"
+        ixy="1.63588649002499E-07"
+        ixz="0.000238233311933892"
+        iyy="0.00885234794393652"
+        iyz="-3.36021078074194E-09"
+        izz="0.00668329790765898" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://full9/meshes/Shoulder_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.4 0.717647058823529 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://full9/meshes/Shoulder_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Base"
+    type="revolute">
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="Shoulder_Link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.571"
+      upper="1.571"
+      effort="100"
+      velocity="1" />
+  </joint>
+  <link
+    name="UpperArm_Link">
+    <inertial>
+      <origin
+        xyz="0.0777047420539365 -9.79344096851964E-06 -0.00869206436627434"
+        rpy="0 0 0" />
+      <mass
+        value="2.40017527309894" />
+      <inertia
+        ixx="0.00306640929616016"
+        ixy="8.18445048796778E-08"
+        ixz="-0.000638340078647275"
+        iyy="0.0208257503624933"
+        iyz="-1.92967763290716E-08"
+        izz="0.0229591293674664" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://full9/meshes/UpperArm_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://full9/meshes/UpperArm_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Shoulder"
+    type="revolute">
+    <origin
+      xyz="0.00125 -0.0001021 0.16965"
+      rpy="-1.5708 -1.5644 -1.5708" />
+    <parent
+      link="Shoulder_Link" />
+    <child
+      link="UpperArm_Link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.84"
+      upper="0"
+      effort="80"
+      velocity="1" />
+  </joint>
+  <link
+    name="Forearm_Link">
+    <inertial>
+      <origin
+        xyz="0.135367361776487 -0.000512466105551168 0.014236921028022"
+        rpy="0 0 0" />
+      <mass
+        value="1.93019086052521" />
+      <inertia
+        ixx="0.00246891186288903"
+        ixy="-3.78666360211711E-07"
+        ixz="-0.00233795285914524"
+        iyy="0.0174844402043616"
+        iyz="4.59322339891949E-08"
+        izz="0.0177605217680634" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://full9/meshes/Forearm_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://full9/meshes/Forearm_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Elbow"
+    type="revolute">
+    <origin
+      xyz="0.260222946886215 4.50488699426099E-05 -0.00250000000000195"
+      rpy="0 0 1.57482948376138" />
+    <parent
+      link="UpperArm_Link" />
+    <child
+      link="Forearm_Link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.95"
+      upper="1.74"
+      effort="50"
+      velocity="1.5" />
+  </joint>
+  <link
+    name="Wrist_Link">
+    <inertial>
+      <origin
+        xyz="0.0168344495961037 0.0012682341823016 -0.0503651137941017"
+        rpy="0 0 0" />
+      <mass
+        value="1.0241115011357" />
+      <inertia
+        ixx="0.00186436025946841"
+        ixy="5.25303848892755E-06"
+        ixz="-0.000156919730679088"
+        iyy="0.0011643144788179"
+        iyz="1.48640054171908E-05"
+        izz="0.00189068730323812" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://full9/meshes/Wrist_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://full9/meshes/Wrist_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Wrist"
+    type="revolute">
+    <origin
+      xyz="0.306526782693894 -0.000999749083743312 0.0346785714285767"
+      rpy="0 0 0.0182205189183852" />
+    <parent
+      link="Forearm_Link" />
+    <child
+      link="Wrist_Link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.571"
+      upper="1.571"
+      effort="20"
+      velocity="2" />
+  </joint>
+</robot>
